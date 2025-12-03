@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Tarefas</title>
+</head>
+<body>
+<script>
+    let tarefas = [];
+    let opcao = "";
+
+    while (opcao !== "5") {
+        opcao = prompt(
+            "===== GERENCIADOR DE TAREFAS =====\n" +
+            "1. Adicionar tarefa\n" +
+            "2. Listar tarefas\n" +
+            "3. Remover tarefa\n" +
+            "4. Concluir tarefa\n" +
+            "5. Sair\n\n" +
+            "Escolha uma opção:"
+        );
+
+        if (opcao === "1") {
+            let tarefa = prompt("Digite o nome da tarefa:");
+            tarefas.push(tarefa);
+            alert("✔ Tarefa adicionada!");
+        }
+
+        else if (opcao === "2") {
+            if (tarefas.length === 0) {
+                alert("Nenhuma tarefa cadastrada.");
+            } else {
+                let lista = "=== LISTA DE TAREFAS ===\n";
+                for (let i = 0; i < tarefas.length; i++) {
+                    lista += i + " - " + tarefas[i] + "\n";
+                }
+                alert(lista);
+            }
+        }
+
+        else if (opcao === "3") {
+            let indice = prompt("Digite o índice da tarefa a remover:");
+            indice = Number(indice);
+
+            if (indice >= 0 && indice < tarefas.length) {
+                tarefas.splice(indice, 1);
+                alert("🗑 Tarefa removida!");
+            } else {
+                alert("❌ Índice inválido!");
+            }
+        }
+
+        else if (opcao === "4") {
+            let indice = prompt("Digite o índice da tarefa concluída:");
+            indice = Number(indice);
+
+            if (indice >= 0 && indice < tarefas.length) {
+                tarefas[indice] = "✅ " + tarefas[indice];
+                alert("✔ Tarefa concluída!");
+            } else {
+                alert("❌ Índice inválido!");
+            }
+        }
+
+        else if (opcao !== "5") {
+            alert("❌ Opção inválida!");
+        }
+    }
+
+    alert("Programa encerrado!");
+</script>
+</body>
+</html>
